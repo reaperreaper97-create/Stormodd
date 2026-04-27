@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StormOdds – Bet Fearlessly</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --storm: #1a1f2e;
+    --electric: #00d4ff;
+    --accent: #ff3d5a;
+    --muted: #6b7280;
+    --white: #f0f4f8;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--black); color:var(--white); font-family:'DM Sans',sans-serif; overflow-x:hidden; }
+
+  /* Animated background */
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(0,212,255,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 40% at 80% 100%, rgba(255,61,90,0.06) 0%, transparent 60%);
+    pointer-events:none; z-index:0;
+  }
+
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 60px;
+    background:rgba(10,10,10,0.85); backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(0,212,255,0.1);
+  }
+  .logo {
+    font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:3px;
+    color:var(--white);
+  }
+  .logo span { color:var(--electric); }
+  nav ul { display:flex; gap:36px; list-style:none; }
+  nav ul a { color:var(--muted); text-decoration:none; font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; transition:.2s; }
+  nav ul a:hover { color:var(--electric); }
+  .nav-cta { background:var(--electric); color:var(--black); padding:10px 28px; border-radius:2px; font-weight:600; font-size:.85rem; letter-spacing:.05em; cursor:pointer; border:none; transition:.2s; }
+  .nav-cta:hover { background:#fff; }
+
+  /* HERO */
+  .hero {
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+    padding:140px 60px 80px;
+    position:relative;
+  }
+  .hero-tag {
+    font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; color:var(--electric);
+    margin-bottom:20px; display:flex; align-items:center; gap:10px;
+  }
+  .hero-tag::before { content:''; width:32px; height:1px; background:var(--electric); }
+  h1 {
+    font-family:'Bebas Neue',sans-serif; font-size:clamp(4rem,9vw,9rem); line-height:.95;
+    letter-spacing:2px; margin-bottom:32px;
+  }
+  h1 em { color:var(--electric); font-style:normal; }
+  .hero-sub { max-width:500px; color:var(--muted); line-height:1.7; font-size:1.05rem; margin-bottom:48px; }
+  .hero-btns { display:flex; gap:16px; flex-wrap:wrap; }
+  .btn-primary {
+    background:var(--electric); color:var(--black); padding:16px 40px;
+    font-weight:700; font-size:.95rem; letter-spacing:.05em; border:none; cursor:pointer;
+    clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+    transition:.2s;
+  }
+  .btn-primary:hover { background:#fff; }
+  .btn-ghost {
+    background:transparent; color:var(--white); padding:16px 40px;
+    font-weight:500; font-size:.95rem; letter-spacing:.05em; border:1px solid rgba(255,255,255,0.2); cursor:pointer;
+    transition:.2s;
+  }
+  .btn-ghost:hover { border-color:var(--electric); color:var(--electric); }
+
+  /* LIVE TICKER */
+  .ticker-wrap {
+    background:var(--electric); overflow:hidden; padding:10px 0; position:relative;
+  }
+  .ticker {
+    display:flex; gap:60px; animation:ticker 30s linear infinite; white-space:nowrap;
+    font-family:'Bebas Neue',sans-serif; font-size:1rem; letter-spacing:2px; color:var(--black);
+  }
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .ticker-item { display:flex; align-items:center; gap:16px; }
+  .ticker-odds { background:var(--black); color:var(--electric); padding:2px 10px; font-size:.85rem; }
+
+  /* FEATURED BETS */
+  .section { padding:80px 60px; }
+  .section-title {
+    font-family:'Bebas Neue',sans-serif; font-size:3rem; letter-spacing:2px;
+    margin-bottom:8px;
+  }
+  .section-sub { color:var(--muted); margin-bottom:48px; font-size:.9rem; }
+  .bets-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(255,255,255,0.06); }
+  .bet-card {
+    background:var(--storm); padding:32px; position:relative; overflow:hidden;
+    transition:.3s;
+  }
+  .bet-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:2px;
+    background:var(--electric); transform:scaleX(0); transform-origin:left;
+    transition:.3s;
+  }
+  .bet-card:hover::before { transform:scaleX(1); }
+  .bet-card:hover { background:#1e2436; }
+  .sport-label {
+    font-size:.7rem; letter-spacing:.15em; text-transform:uppercase;
+    color:var(--electric); margin-bottom:16px;
+  }
+  .bet-match { font-size:1.15rem; font-weight:500; margin-bottom:8px; }
+  .bet-meta { color:var(--muted); font-size:.82rem; margin-bottom:24px; }
+  .odds-row { display:flex; gap:8px; }
+  .odd-btn {
+    flex:1; padding:12px 8px; background:rgba(0,212,255,0.07); border:1px solid rgba(0,212,255,0.15);
+    color:var(--white); text-align:center; cursor:pointer; transition:.2s; font-size:.85rem;
+    display:flex; flex-direction:column; gap:4px;
+  }
+  .odd-btn:hover { background:var(--electric); color:var(--black); border-color:var(--electric); }
+  .odd-btn span:first-child { font-size:.7rem; color:inherit; opacity:.7; }
+  .odd-btn span:last-child { font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:1px; }
+
+  /* PROMOTIONS */
+  .promo-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+  .promo-card {
+    border:1px solid rgba(255,255,255,0.08); padding:40px; position:relative; overflow:hidden;
+  }
+  .promo-card::after {
+    content:''; position:absolute; bottom:-40px; right:-40px;
+    width:120px; height:120px; border-radius:50%;
+    background:radial-gradient(circle,rgba(0,212,255,0.15),transparent);
+  }
+  .promo-badge {
+    display:inline-block; background:var(--accent); color:#fff; font-size:.7rem; letter-spacing:.1em;
+    text-transform:uppercase; padding:4px 12px; margin-bottom:20px;
+  }
+  .promo-title { font-family:'Bebas Neue',sans-serif; font-size:2.2rem; letter-spacing:2px; margin-bottom:12px; }
+  .promo-desc { color:var(--muted); font-size:.9rem; line-height:1.6; margin-bottom:28px; }
+  .promo-link { color:var(--electric); font-size:.85rem; text-decoration:none; letter-spacing:.05em; }
+
+  /* STATS */
+  .stats-bar {
+    display:grid; grid-template-columns:repeat(4,1fr);
+    border-top:1px solid rgba(255,255,255,0.06);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+  .stat { padding:40px 60px; border-right:1px solid rgba(255,255,255,0.06); }
+  .stat:last-child { border-right:none; }
+  .stat-num { font-family:'Bebas Neue',sans-serif; font-size:3.5rem; letter-spacing:2px; color:var(--electric); }
+  .stat-label { color:var(--muted); font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; margin-top:4px; }
+
+  footer {
+    background:var(--storm); padding:60px; margin-top:80px;
+    border-top:1px solid rgba(255,255,255,0.06);
+  }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; margin-bottom:48px; }
+  .footer-brand { font-family:'Bebas Neue',sans-serif; font-size:1.6rem; letter-spacing:3px; margin-bottom:16px; }
+  .footer-brand span { color:var(--electric); }
+  .footer-desc { color:var(--muted); font-size:.85rem; line-height:1.7; }
+  .footer-col h4 { font-size:.75rem; letter-spacing:.15em; text-transform:uppercase; margin-bottom:20px; color:var(--white); }
+  .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .footer-col ul a { color:var(--muted); text-decoration:none; font-size:.85rem; transition:.2s; }
+  .footer-col ul a:hover { color:var(--electric); }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,0.06); padding-top:24px; display:flex; justify-content:space-between; align-items:center; }
+  .footer-bottom p { color:var(--muted); font-size:.78rem; }
+  .gamble-aware { font-size:.72rem; color:var(--muted); max-width:500px; line-height:1.5; margin-top:20px; }
+
+  @media(max-width:900px) {
+    nav { padding:16px 24px; }
+    nav ul { display:none; }
+    .hero { padding:120px 24px 60px; }
+    .section { padding:60px 24px; }
+    .bets-grid { grid-template-columns:1fr; }
+    .promo-grid { grid-template-columns:1fr; }
+    .stats-bar { grid-template-columns:1fr 1fr; }
+    .stat { padding:28px 24px; }
+    .footer-grid { grid-template-columns:1fr 1fr; }
+    footer { padding:40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">STORM<span>ODDS</span></div>
+  <ul>
+    <li><a href="#">Sports</a></li>
+    <li><a href="#">Live</a></li>
+    <li><a href="#">Promotions</a></li>
+    <li><a href="#">Casino</a></li>
+    <li><a href="#">Help</a></li>
+  </ul>
+  <button class="nav-cta">Join Now</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">Live Betting Available Now</div>
+  <h1>BET WITH<br><em>PRECISION.</em><br>WIN WITH<br>POWER.</h1>
+  <p class="hero-sub">StormOdds delivers the sharpest odds in the UK market — from Premier League to Formula 1. Built for serious bettors.</p>
+  <div class="hero-btns">
+    <button class="btn-primary">Start Betting →</button>
+    <button class="btn-ghost">View Live Odds</button>
+  </div>
+</section>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    <div class="ticker-item">⚽ Arsenal vs Chelsea <span class="ticker-odds">1.85</span></div>
+    <div class="ticker-item">🎾 Djokovic vs Alcaraz <span class="ticker-odds">2.10</span></div>
+    <div class="ticker-item">🏇 Royal Ascot R3 <span class="ticker-odds">4.50</span></div>
+    <div class="ticker-item">🏈 Man City vs Liverpool <span class="ticker-odds">2.75</span></div>
+    <div class="ticker-item">🥊 Joshua vs Fury <span class="ticker-odds">1.95</span></div>
+    <div class="ticker-item">🏎️ British Grand Prix <span class="ticker-odds">3.20</span></div>
+    <div class="ticker-item">⚽ Arsenal vs Chelsea <span class="ticker-odds">1.85</span></div>
+    <div class="ticker-item">🎾 Djokovic vs Alcaraz <span class="ticker-odds">2.10</span></div>
+    <div class="ticker-item">🏇 Royal Ascot R3 <span class="ticker-odds">4.50</span></div>
+    <div class="ticker-item">🏈 Man City vs Liverpool <span class="ticker-odds">2.75</span></div>
+    <div class="ticker-item">🥊 Joshua vs Fury <span class="ticker-odds">1.95</span></div>
+    <div class="ticker-item">🏎️ British Grand Prix <span class="ticker-odds">3.20</span></div>
+  </div>
+</div>
+
+<section class="stats-bar">
+  <div class="stat"><div class="stat-num">1.2M+</div><div class="stat-label">Active Members</div></div>
+  <div class="stat"><div class="stat-num">30K+</div><div class="stat-label">Markets Daily</div></div>
+  <div class="stat"><div class="stat-num">99.8%</div><div class="stat-label">Payout Rate</div></div>
+  <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Live Support</div></div>
+</section>
+
+<section class="section">
+  <div class="section-title">Featured Matches</div>
+  <div class="section-sub">Today's sharpest markets, updated in real time</div>
+  <div class="bets-grid">
+    <div class="bet-card">
+      <div class="sport-label">⚽ Premier League · Live</div>
+      <div class="bet-match">Arsenal vs Chelsea</div>
+      <div class="bet-meta">Emirates Stadium · 20:00 BST</div>
+      <div class="odds-row">
+        <div class="odd-btn"><span>Home</span><span>1.85</span></div>
+        <div class="odd-btn"><span>Draw</span><span>3.60</span></div>
+        <div class="odd-btn"><span>Away</span><span>4.20</span></div>
+      </div>
+    </div>
+    <div class="bet-card">
+      <div class="sport-label">🏇 Horse Racing · Ascot</div>
+      <div class="bet-match">Royal Hunt Cup</div>
+      <div class="bet-meta">Royal Ascot · 15:40 BST</div>
+      <div class="odds-row">
+        <div class="odd-btn"><span>Thunderbolt</span><span>4.50</span></div>
+        <div class="odd-btn"><span>King's Run</span><span>6.00</span></div>
+        <div class="odd-btn"><span>More →</span><span>+14</span></div>
+      </div>
+    </div>
+    <div class="bet-card">
+      <div class="sport-label">🎾 Wimbledon · Centre Court</div>
+      <div class="bet-match">Djokovic vs Alcaraz</div>
+      <div class="bet-meta">All England Club · 14:00 BST</div>
+      <div class="odds-row">
+        <div class="odd-btn"><span>Djokovic</span><span>2.10</span></div>
+        <div class="odd-btn"><span>Alcaraz</span><span>1.75</span></div>
+        <div class="odd-btn"><span>Set 1</span><span>+8</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="section-title">Promotions</div>
+  <div class="section-sub">Exclusive offers for StormOdds members</div>
+  <div class="promo-grid">
+    <div class="promo-card">
+      <div class="promo-badge">New Members</div>
+      <div class="promo-title">£40 IN FREE BETS</div>
+      <div class="promo-desc">Place your first £10 bet and we'll match it 4x in free bets. No catch, no nonsense.</div>
+      <a href="#" class="promo-link">Claim Offer →</a>
+    </div>
+    <div class="promo-card">
+      <div class="promo-badge">Weekend Special</div>
+      <div class="promo-title">ACCA BOOST +15%</div>
+      <div class="promo-desc">Add 15% to your accumulator winnings every weekend. Stack it with any 5+ selections.</div>
+      <a href="#" class="promo-link">View Terms →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">STORM<span>ODDS</span></div>
+      <div class="footer-desc">StormOdds Ltd is licensed and regulated by the UK Gambling Commission (Licence No. 000-039821-R-319382). Registered in England & Wales.</div>
+      <div class="gamble-aware">🔞 18+ only. Gamble responsibly. <strong>BeGambleAware.org</strong> · GamStop.co.uk · Call 0808 8020 133 for free support.</div>
+    </div>
+    <div class="footer-col">
+      <h4>Sports</h4>
+      <ul>
+        <li><a href="#">Football</a></li>
+        <li><a href="#">Horse Racing</a></li>
+        <li><a href="#">Tennis</a></li>
+        <li><a href="#">Cricket</a></li>
+        <li><a href="#">Boxing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Responsible Gambling</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Account</h4>
+      <ul>
+        <li><a href="#">Register</a></li>
+        <li><a href="#">Login</a></li>
+        <li><a href="#">Deposits</a></li>
+        <li><a href="#">Withdrawals</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 StormOdds Ltd. All rights reserved.</p>
+    <p>🔒 SSL Secured · GamCare · BeGambleAware</p>
+  </div>
+</footer>
+
+</body>
+</html>
